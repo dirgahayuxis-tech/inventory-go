@@ -1,0 +1,98 @@
+<?php
+$activeLoans = $pdo->query("
+    SELECT cd.id AS cd_id, cd.contract_id, cd.device_id, cd.tanggal_diserahkan,
+           c.nomor_kontrak, c.tanggal_akhir, cl.nama_perusahaan,
+           d.serial_number, d.nama_perangkat, d.kategori
+    FROM contract_devices cd
+    JOIN contracts c ON cd.contract_id = c.id
+    JOIN clients cl ON c.client_id = cl.id
+    JOIN devices d ON cd.device_id = d.id
+    WHERE cd.skema = 'pinjam' AND cd.status_item = 'aktif_di_klien'
+    ORDER BY c.tanggal_akhir ASC
+")->fetchAll();
+?>
+
+<?php if ($_SESSION['role'] === 'manajer'): ?>
+<div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 small" role="alert">
+    <i class="bi bi-eye-fill me-2"></i>
+    <span><strong>Mode Pengawasan (Read-Only)</strong> — Input operasional dikelola oleh Admin Gudang.</span>
+</div>
+<?php endif; ?>
+
+<div class="mb-4">
+    <h4 class="fw-bold mb-1">Penarikan & Pengembalian Perangkat</h4>
+    <p class="text-muted small mb-0">Verifikasi kondisi fisik perangkat pinjaman yang ditarik kembali dari klien</p>
+</div>
+
+<div class="card-modern overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>No. Kontrak</th>
+                    <th>Klien</th>
+                    <th>Serial Number</th>
+                    <th>Nama Perangkat</th>
+                    <th>Batas Kontrak</th>
+                    <th class="text-end">Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php if (empty($activeLoans)): ?>
+                    <tr><td colspan="6" class="text-center py-4 text-muted">Tidak ada perangkat pinjaman aktif di klien saat ini.</td></tr>
+                <?php else: foreach ($activeLoans as $al): ?>
+                    <tr>
+                        <td><code><?= htmlspecialchars($al['nomor_kontrak']) ?></code></td>
+                        <td class="fw-medium"><?= htmlspecialchars($al['nama_perusahaan']) ?></td>
+                        <td><code><?= htmlspecialchars($al['serial_number']) ?></code></td>
+                        <td><?= htmlspecialchars($al['nama_perangkat']) ?></td>
+                        <td class="small"><?= date('d/m/Y', strtotime($al['tanggal_akhir'])) ?></td>
+                        <td class="text-end">
+                            <?php if ($_SESSION['role'] === 'admin'): ?>
+                            <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalReturn<?= $al['cd_id'] ?>">
+                                <i class="bi bi-check2-circle me-1"></i> Verifikasi Kembali
+                            </button>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; endif; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Verifikasi Pengembalian (di luar table) -->
+<?php if (!empty($activeLoans)): foreach ($activeLoans as $al): ?>
+    <div class="modal fade" id="modalReturn<?= $al['cd_id'] ?>" tabindex="-1">
+        <div class="modal-dialog">
+            <form method="POST" class="modal-content">
+                <input type="hidden" name="action" value="verify_return">
+                <input type="hidden" name="cd_id" value="<?= $al['cd_id'] ?>">
+                <input type="hidden" name="device_id" value="<?= $al['device_id'] ?>">
+                <input type="hidden" name="contract_id" value="<?= $al['contract_id'] ?>">
+                <div class="modal-header">
+                    <h6 class="modal-title fw-bold">Verifikasi Fisik — <?= htmlspecialchars($al['serial_number']) ?></h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Hasil Inspeksi Kondisi Fisik</label>
+                        <select name="kondisi_fisik" class="form-select" required>
+                            <option value="baik">Baik (Langsung Kembali Tersedia di Gudang)</option>
+                            <option value="rusak_ringan">Rusak Ringan (Otomatis Masuk Antrean Perbaikan)</option>
+                            <option value="rusak_berat">Rusak Berat (Otomatis Masuk Antrean Perbaikan)</option>
+                        </select>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Catatan Pengembalian / Kelengkapan</label>
+                        <textarea name="catatan" class="form-control" rows="3" placeholder="Contoh: Unit lengkap dengan adaptor, kondisi normal." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-accent btn-sm">Proses Pengembalian</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php endforeach; endif; ?>
