@@ -43,247 +43,639 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        *{margin:0;padding:0;box-sizing:border-box}
-        body{font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;background:#F8FAFC}
-        h1,h2,h3,h4,h5,.font-heading{font-family:'Plus Jakarta Sans',sans-serif}
-        code,.font-mono{font-family:'JetBrains Mono',monospace}
-
-        /* ── Left Panel: Tech Visual ── */
-        .login-visual{
-            background: linear-gradient(135deg, #090D16 0%, #0F172A 40%, #1E293B 100%);
-            position:relative;
-            display:flex;flex-direction:column;justify-content:center;align-items:center;
-            padding:3rem 2.5rem;overflow:hidden;min-height:100vh;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        /* Network grid pattern */
-        .login-visual::before{
-            content:'';position:absolute;inset:0;
-            background:
-                radial-gradient(circle at 20% 30%, rgba(220,38,38,0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(59,130,246,0.06) 0%, transparent 50%),
-                url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='g' width='60' height='60' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(148,163,184,0.07)' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='60' height='60' fill='url(%23g)'/%3E%3C/svg%3E");
-            pointer-events:none;z-index:0;
+        html, body {
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, #F8FAFC 100%);
+            color: #0F172A;
+            overflow-x: hidden;
         }
-        /* Glowing orbs */
-        .login-visual::after{
-            content:'';position:absolute;width:400px;height:400px;
-            background:radial-gradient(circle, rgba(220,38,38,0.12) 0%, transparent 70%);
-            top:-100px;right:-100px;border-radius:50%;filter:blur(60px);
-            pointer-events:none;z-index:0;
-        }
-        .visual-content{position:relative;z-index:1;max-width:460px;width:100%}
-        .brand-logo-visual{
-            display:inline-flex;align-items:center;gap:12px;margin-bottom:2rem;
-        }
-        .brand-dot{
-            width:12px;height:12px;background:#DC2626;border-radius:50%;
-            box-shadow:0 0 20px rgba(220,38,38,0.5);
-        }
-        .brand-name-visual{
-            font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;
-            color:#fff;letter-spacing:0.5px;
-        }
-        .visual-tagline{
-            font-size:1.05rem;color:#94A3B8;line-height:1.6;margin-bottom:2.5rem;
-        }
-        .feature-card{
-            background:rgba(255,255,255,0.04);
-            border:1px solid rgba(255,255,255,0.08);
-            border-radius:12px;padding:1rem 1.25rem;
-            margin-bottom:0.75rem;
-            backdrop-filter:blur(8px);
-            transition:border-color 0.3s;
-        }
-        .feature-card:hover{border-color:rgba(220,38,38,0.3)}
-        .feature-icon{
-            width:36px;height:36px;border-radius:8px;
-            display:flex;align-items:center;justify-content:center;
-            font-size:1rem;flex-shrink:0;
-        }
-        .feature-icon.red{background:rgba(220,38,38,0.15);color:#F87171}
-        .feature-icon.blue{background:rgba(59,130,246,0.15);color:#60A5FA}
-        .feature-icon.green{background:rgba(16,185,129,0.15);color:#34D399}
-        .feature-title{font-weight:600;font-size:0.85rem;color:#E2E8F0}
-        .feature-desc{font-size:0.78rem;color:#64748B;margin:0}
-
-        /* ── Right Panel: Login Form ── */
-        .login-form-panel{
-            display:flex;flex-direction:column;justify-content:center;align-items:center;
-            padding:2.5rem;min-height:100vh;background:#fff;
-        }
-        .login-form-inner{width:100%;max-width:400px}
-        .mobile-brand{
-            display:none;text-align:center;margin-bottom:2rem;
-            padding:1.5rem 1rem;background:linear-gradient(135deg,#0F172A,#1E293B);
-            border-radius:16px;
-        }
-        .mobile-brand .brand-name-visual{font-size:1.3rem}
-        .mobile-brand .visual-tagline{font-size:0.8rem;margin:0}
-        .login-icon-box{
-            width:56px;height:56px;border-radius:14px;
-            background:linear-gradient(135deg,#FEE2E2,#FECACA);
-            color:#DC2626;display:flex;align-items:center;justify-content:center;
-            font-size:1.5rem;margin:0 auto 1.25rem;
-        }
-        .login-title{font-weight:700;text-align:center;margin-bottom:0.25rem;color:#0F172A;font-size:1.35rem}
-        .login-subtitle{text-align:center;color:#64748B;font-size:0.88rem;margin-bottom:2rem}
-        .form-label-modern{
-            font-size:0.8rem;font-weight:600;color:#475569;
-            text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.4rem;
-        }
-        .input-modern{
-            border:1.5px solid #E2E8F0;border-radius:12px;
-            padding:0.7rem 0.9rem 0.7rem 2.8rem;font-size:0.9rem;
-            background:#F8FAFC;transition:all 0.2s;
-        }
-        .input-modern:focus{
-            border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,0.1);
-            background:#fff;
-        }
-        .input-icon-wrapper{position:relative}
-        .input-icon-wrapper i.input-icon{
-            position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);
-            color:#94A3B8;font-size:1rem;pointer-events:none;z-index:2;
-        }
-        .btn-login{
-            background:linear-gradient(135deg,#DC2626,#B91C1C);
-            border:none;color:#fff;padding:0.75rem;border-radius:12px;
-            font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;
-            font-size:0.95rem;width:100%;transition:all 0.25s;
-            box-shadow:0 4px 15px rgba(220,38,38,0.25);
-        }
-        .btn-login:hover{
-            background:linear-gradient(135deg,#B91C1C,#991B1B);
-            box-shadow:0 6px 20px rgba(220,38,38,0.35);
-            transform:translateY(-1px);color:#fff;
-        }
-        .btn-toggle-pw{
-            position:absolute;right:0.75rem;top:50%;transform:translateY(-50%);
-            border:none;background:none;color:#94A3B8;cursor:pointer;
-            padding:4px;font-size:1.1rem;z-index:2;
-        }
-        .btn-toggle-pw:hover{color:#475569}
-        .alert-login{
-            border:none;border-radius:12px;font-size:0.85rem;
-            padding:0.65rem 1rem;
-            background:linear-gradient(135deg,#FEF2F2,#FEE2E2);
-            color:#991B1B;
+        h1, h2, h3, h4, h5, .font-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
-        /* ── Responsive ── */
-        @media(max-width:991.98px){
-            .login-visual{display:none!important}
-            .mobile-brand{display:block!important}
-            .login-form-panel{
-                background:linear-gradient(180deg,#F8FAFC 0%,#fff 30%);
-                padding:1.5rem;
+        /* ── Interactive Live Data Pulse Canvas ── */
+        #networkCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Main Centered Stage ── */
+        .login-stage {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            perspective: 1100px;
+        }
+
+        /* ── Login Card ── */
+        .login-card {
+            width: 92%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid #F1F5F9;
+            border-radius: 18px;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.10);
+            padding: 2.4rem 2.2rem 2.2rem;
+            transform-style: preserve-3d;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+            animation: cardFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes cardFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
             }
         }
-        @media(max-width:575.98px){
-            .login-form-inner{max-width:100%}
-            .login-form-panel{padding:1rem}
+
+        /* ── Brand Header inside Card ── */
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        .brand-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: 0.4px;
+            line-height: 1;
+        }
+        .brand-title .text-dark-part {
+            color: #0F172A;
+        }
+        .brand-title .text-go-part {
+            color: #BE123C;
+        }
+
+        .login-heading {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #0F172A;
+            text-align: center;
+            margin-bottom: 0.3rem;
+        }
+        .login-subheading {
+            font-size: 0.86rem;
+            color: #64748B;
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        /* ── Modern Alert Error ── */
+        .alert-modern-err {
+            background: #FFF1F2;
+            border: 1px solid #FECDD3;
+            color: #9F1239;
+            border-radius: 12px;
+            padding: 0.7rem 0.95rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.25rem;
+            animation: cardFadeUp 0.3s ease both;
+        }
+
+        /* ── Form Controls ── */
+        .form-label-cap {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #475569;
+            margin-bottom: 0.45rem;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap .field-icon {
+            position: absolute;
+            left: 0.95rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.2s ease;
+            z-index: 2;
+        }
+        .form-control-clean {
+            width: 100%;
+            height: 46px;
+            padding: 0.6rem 1rem 0.6rem 2.7rem;
+            font-size: 0.9rem;
+            color: #0F172A;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .form-control-clean::placeholder {
+            color: #94A3B8;
+        }
+        .form-control-clean:focus {
+            background: #FFFFFF;
+            border-color: #BE123C;
+            box-shadow: 0 0 0 4px rgba(190, 18, 60, 0.10);
+        }
+        .input-wrap:focus-within .field-icon {
+            color: #BE123C;
+        }
+        .btn-eye {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: #94A3B8;
+            padding: 4px 6px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            line-height: 1;
+            z-index: 2;
+            transition: color 0.2s ease;
+        }
+        .btn-eye:hover {
+            color: #0F172A;
+        }
+
+        /* ── Crimson Submit Button with Shimmer Sweep ── */
+        .btn-crimson {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 48px;
+            border: none;
+            border-radius: 12px;
+            background: #BE123C;
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.94rem;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            box-shadow: 0 10px 22px -6px rgba(190, 18, 60, 0.42);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-crimson::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+        }
+        .btn-crimson:hover {
+            background: #9F1239;
+            transform: translateY(-1px);
+            box-shadow: 0 14px 26px -6px rgba(190, 18, 60, 0.5);
+        }
+        .btn-crimson:hover::after {
+            left: 140%;
+        }
+        .btn-crimson:active {
+            transform: translateY(0);
+        }
+
+        /* ── Footer ── */
+        .login-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 11px;
+            color: #64748B;
+            letter-spacing: 0.2px;
+        }
+
+        @media (max-width: 575.98px) {
+            .login-card {
+                padding: 1.9rem 1.4rem 1.75rem;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="container-fluid p-0">
-    <div class="row g-0 min-vh-100">
-        <!-- LEFT: Visual Panel (hidden on mobile) -->
-        <div class="col-lg-7 login-visual">
-            <div class="visual-content">
-                <div class="brand-logo-visual">
-                    <span class="brand-dot"></span>
-                    <span class="brand-name-visual">INVENTORY GO</span>
-                </div>
-                <p class="visual-tagline">
-                    Sistem Manajemen Inventaris & Kontrak Perangkat Jaringan.<br>
-                    Pantau, kelola, dan kendalikan seluruh aset infrastruktur dari satu platform terpusat.
-                </p>
-                <div class="feature-card d-flex align-items-center gap-3">
-                    <div class="feature-icon red"><i class="bi bi-upc-scan"></i></div>
-                    <div>
-                        <div class="feature-title">Pelacakan Serial Number Real-Time</div>
-                        <p class="feature-desc">Setiap perangkat dilacak dengan barcode unik dari gudang hingga klien</p>
-                    </div>
-                </div>
-                <div class="feature-card d-flex align-items-center gap-3">
-                    <div class="feature-icon blue"><i class="bi bi-file-earmark-lock2"></i></div>
-                    <div>
-                        <div class="feature-title">Kontrol Kontrak & BAST Digital</div>
-                        <p class="feature-desc">Kelola penyerahan, perpanjangan, dan pengembalian perangkat secara digital</p>
-                    </div>
-                </div>
-                <div class="feature-card d-flex align-items-center gap-3">
-                    <div class="feature-icon green"><i class="bi bi-shield-check"></i></div>
-                    <div>
-                        <div class="feature-title">Audit Trail Aset Terpusat</div>
-                        <p class="feature-desc">Riwayat perpindahan, perbaikan, dan perubahan status aset tercatat otomatis</p>
-                    </div>
-                </div>
+<canvas id="networkCanvas"></canvas>
+
+<main class="login-stage">
+    <div class="login-card" id="loginCard">
+        <!-- Isometric Cube Logo + Brand -->
+        <div class="brand-wrap">
+            <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Top face -->
+                <path d="M20 3L35 11.5L20 20L5 11.5L20 3Z" fill="#BE123C"/>
+                <!-- Left face -->
+                <path d="M5 11.5L20 20V37L5 28.5V11.5Z" fill="#0F172A"/>
+                <!-- Right face -->
+                <path d="M35 11.5L20 20V37L35 28.5V11.5Z" fill="#334155"/>
+                <!-- Inner subtle highlight -->
+                <path d="M20 3L35 11.5L20 20L5 11.5L20 3Z" stroke="rgba(255,255,255,0.25)" stroke-width="0.8"/>
+            </svg>
+            <div class="brand-title">
+                <span class="text-dark-part">INVENTORY</span> <span class="text-go-part">GO</span>
             </div>
         </div>
 
-        <!-- RIGHT: Login Form -->
-        <div class="col-12 col-lg-5 login-form-panel">
-            <div class="login-form-inner">
-                <!-- Mobile-only brand header -->
-                <div class="mobile-brand">
-                    <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
-                        <span class="brand-dot"></span>
-                        <span class="brand-name-visual">INVENTORY GO</span>
-                    </div>
-                    <p class="visual-tagline mb-0">Sistem Manajemen Inventaris & Kontrak Jaringan</p>
+        <h4 class="login-heading font-heading">Selamat Datang Kembali</h4>
+        <p class="login-subheading">Masuk ke panel manajemen inventaris Anda</p>
+
+        <?php if ($error): ?>
+            <div class="alert-modern-err" role="alert">
+                <i class="bi bi-exclamation-circle-fill fs-6 flex-shrink-0"></i>
+                <span><?= htmlspecialchars($error) ?></span>
+            </div>
+        <?php endif; ?>
+
+        <form method="POST" action="">
+            <div class="mb-3">
+                <label for="username" class="form-label-cap">USERNAME</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person field-icon"></i>
+                    <input type="text" id="username" name="username" class="form-control-clean" placeholder="Masukkan username" required autofocus>
                 </div>
+            </div>
 
-                <div class="login-icon-box"><i class="bi bi-hdd-network-fill"></i></div>
-                <h4 class="login-title font-heading">Selamat Datang Kembali</h4>
-                <p class="login-subtitle">Masuk ke panel manajemen inventaris Anda</p>
-
-                <?php if ($error): ?>
-                    <div class="alert alert-login d-flex align-items-center gap-2 mb-3">
-                        <i class="bi bi-exclamation-circle-fill"></i> <?= htmlspecialchars($error) ?>
-                    </div>
-                <?php endif; ?>
-
-                <form method="POST" action="">
-                    <div class="mb-3">
-                        <label class="form-label form-label-modern">Username</label>
-                        <div class="input-icon-wrapper">
-                            <i class="bi bi-person input-icon"></i>
-                            <input type="text" name="username" class="form-control input-modern" placeholder="Masukkan username" required autofocus>
-                        </div>
-                    </div>
-                    <div class="mb-4">
-                        <label class="form-label form-label-modern">Password</label>
-                        <div class="input-icon-wrapper">
-                            <i class="bi bi-lock input-icon"></i>
-                            <input type="password" name="password" id="loginPassword" class="form-control input-modern" placeholder="Masukkan password" required style="padding-right:2.8rem">
-                            <button type="button" class="btn-toggle-pw" onclick="togglePw()" tabindex="-1">
-                                <i class="bi bi-eye" id="eyeIcon"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn btn-login">
-                        <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Sistem
+            <div class="mb-4">
+                <label for="loginPassword" class="form-label-cap">PASSWORD</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock field-icon"></i>
+                    <input type="password" id="loginPassword" name="password" class="form-control-clean" placeholder="Masukkan password" required style="padding-right: 2.7rem;">
+                    <button type="button" class="btn-eye" onclick="togglePw()" tabindex="-1" aria-label="Tampilkan atau sembunyikan password">
+                        <i class="bi bi-eye" id="eyeIcon"></i>
                     </button>
-                </form>
-
-                <p class="text-center text-muted mt-4" style="font-size:0.78rem">
-                    &copy; <?= date('Y') ?> INVENTORY GO &middot; Enterprise Asset Management
-                </p>
+                </div>
             </div>
-        </div>
+
+            <button type="submit" class="btn-crimson">
+                Masuk ke Sistem
+            </button>
+        </form>
     </div>
-</div>
+
+    <footer class="login-footer">
+        &copy; 2026 INVENTORY GO &middot; Enterprise Asset Management
+    </footer>
+</main>
 
 <script>
-function togglePw(){
-    const inp=document.getElementById('loginPassword');
-    const ico=document.getElementById('eyeIcon');
-    if(inp.type==='password'){inp.type='text';ico.className='bi bi-eye-slash'}
-    else{inp.type='password';ico.className='bi bi-eye'}
+function togglePw() {
+    const inp = document.getElementById('loginPassword');
+    const ico = document.getElementById('eyeIcon');
+    if (inp.type === 'password') {
+        inp.type = 'text';
+        ico.className = 'bi bi-eye-slash';
+    } else {
+        inp.type = 'password';
+        ico.className = 'bi bi-eye';
+    }
 }
+
+/* ── 3D Subtle Tilt Effect on Login Card (Desktop Only) ── */
+(function () {
+    const card = document.getElementById('loginCard');
+    if (!card) return;
+
+    window.addEventListener('mousemove', function (e) {
+        if (window.innerWidth < 992) {
+            card.style.transform = '';
+            return;
+        }
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (window.innerWidth / 2);
+        const dy = (e.clientY - cy) / (window.innerHeight / 2);
+        const rotateY = Math.max(-2.5, Math.min(2.5, dx * 2.5));
+        const rotateX = Math.max(-2.5, Math.min(2.5, -dy * 2.5));
+        card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+    });
+
+    document.addEventListener('mouseleave', function () {
+        card.style.transform = '';
+    });
+})();
+
+/* ── Live Data Pulse: 3D Perspective Mesh, Data Packets, Floating Cards & Radar Ripples ── */
+(function () {
+    const canvas = document.getElementById('networkCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const mouse = { x: -9999, y: -9999, active: false };
+    const nodes = [];
+    const edges = [];
+    const packets = [];
+    const ripples = [];
+    const floatingCards = [];
+
+    const FOV = 460;
+
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initScene();
+    }
+
+    function initScene() {
+        nodes.length = 0;
+        edges.length = 0;
+        packets.length = 0;
+        floatingCards.length = 0;
+
+        // 3D Perspective Grid + Organic Offset in lower-to-mid viewport
+        const cols = width < 640 ? 7 : 12;
+        const rows = width < 640 ? 6 : 8;
+        const spreadX = Math.max(width * 1.45, 900);
+        const spreadZ = 680;
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const nx = (c / (cols - 1) - 0.5) * spreadX + (Math.random() - 0.5) * 75;
+                const nz = (r / (rows - 1)) * spreadZ + 80 + (Math.random() - 0.5) * 45;
+                const ny = 155 + (Math.random() - 0.5) * 65; // below horizon
+                nodes.push({
+                    baseX: nx,
+                    baseY: ny,
+                    baseZ: nz,
+                    x: nx,
+                    y: ny,
+                    z: nz,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.4 + Math.random() * 0.6,
+                    px: 0,
+                    py: 0,
+                    scale: 1,
+                    alpha: 0
+                });
+            }
+        }
+
+        // Build mesh edges between nearby 3D nodes
+        const maxDist = width < 640 ? 230 : 210;
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = nodes[i].baseX - nodes[j].baseX;
+                const dy = nodes[i].baseY - nodes[j].baseY;
+                const dz = nodes[i].baseZ - nodes[j].baseZ;
+                const dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (dist < maxDist) {
+                    edges.push([i, j]);
+                }
+            }
+        }
+
+        // Floating Mini Asset Cards
+        const cardCount = width < 640 ? 5 : 9;
+        for (let i = 0; i < cardCount; i++) {
+            const isRed = i % 3 === 0;
+            const blurred = i % 2 === 1;
+            floatingCards.push({
+                x: Math.random() * width,
+                y: height * (0.28 + Math.random() * 0.62),
+                w: 58 + Math.random() * 34,
+                h: 34 + Math.random() * 14,
+                vx: (Math.random() - 0.5) * 0.22,
+                vy: -0.12 - Math.random() * 0.18,
+                isRed,
+                blurred,
+                alpha: blurred ? 0.08 : 0.13,
+                angle: (Math.random() - 0.5) * 0.12
+            });
+        }
+    }
+
+    function spawnPacket() {
+        if (edges.length === 0 || packets.length > 26) return;
+        const edge = edges[Math.floor(Math.random() * edges.length)];
+        const reverse = Math.random() > 0.5;
+        packets.push({
+            from: reverse ? edge[1] : edge[0],
+            to: reverse ? edge[0] : edge[1],
+            t: 0,
+            speed: 0.012 + Math.random() * 0.018,
+            color: Math.random() > 0.42 ? '#E11D48' : '#2563EB'
+        });
+    }
+
+    window.addEventListener('mousemove', function (e) {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', function () {
+        mouse.active = false;
+    });
+
+    window.addEventListener('click', function (e) {
+        ripples.push({
+            x: e.clientX,
+            y: e.clientY,
+            r: 4,
+            maxR: 170,
+            alpha: 0.55
+        });
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    let lastPacketTime = 0;
+
+    function animate(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        const horizonY = height * 0.42;
+
+        // 1. Update & project 3D nodes
+        for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            const wave = Math.sin(now * 0.0012 * n.speed + n.phase) * 10;
+            const y = n.baseY + wave;
+            const scale = FOV / (FOV + n.z);
+            const px = width / 2 + n.baseX * scale;
+            const py = horizonY + y * scale;
+
+            // Fade smoothly toward top of viewport so top stays clean white
+            const verticalFade = Math.max(0, Math.min(1, (py - height * 0.25) / (height * 0.32)));
+            const depthFade = Math.max(0.15, Math.min(1, 1 - n.z / 820));
+
+            n.px = px;
+            n.py = py;
+            n.scale = scale;
+            n.alpha = verticalFade * depthFade;
+        }
+
+        // 2. Draw Floating Mini Asset Cards
+        for (let i = 0; i < floatingCards.length; i++) {
+            const c = floatingCards[i];
+            c.x += c.vx;
+            c.y += c.vy;
+            if (c.y + c.h < height * 0.2) {
+                c.y = height + 20;
+                c.x = Math.random() * width;
+            }
+            if (c.x < -100) c.x = width + 50;
+            if (c.x > width + 100) c.x = -50;
+
+            ctx.save();
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.angle);
+            if (c.blurred) {
+                ctx.filter = 'blur(1.2px)';
+            }
+            ctx.fillStyle = c.isRed
+                ? `rgba(159, 18, 57, ${c.alpha})`
+                : `rgba(30, 41, 59, ${c.alpha})`;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, c.w, c.h, 6);
+            ctx.fill();
+
+            // Subtle code lines inside mini card
+            ctx.fillStyle = c.isRed
+                ? `rgba(255, 255, 255, ${c.alpha * 2.2})`
+                : `rgba(255, 255, 255, ${c.alpha * 2.0})`;
+            ctx.fillRect(8, 9, c.w * 0.45, 3);
+            ctx.fillRect(8, 16, c.w * 0.72, 2.5);
+            ctx.fillRect(8, 22, c.w * 0.35, 2.5);
+            ctx.restore();
+        }
+
+        // 3. Draw 3D Perspective Mesh Edges
+        ctx.lineWidth = 1;
+        for (let i = 0; i < edges.length; i++) {
+            const a = nodes[edges[i][0]];
+            const b = nodes[edges[i][1]];
+            const edgeAlpha = Math.min(a.alpha, b.alpha) * 0.32;
+            if (edgeAlpha <= 0.01) continue;
+
+            ctx.strokeStyle = `rgba(148, 163, 184, ${edgeAlpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.stroke();
+        }
+
+        // 4. Draw Nodes
+        for (let i = 0; i < nodes.length; i++) {
+            const n = nodes[i];
+            if (n.alpha <= 0.02) continue;
+            const radius = Math.max(1.2, 2.4 * n.scale);
+            ctx.fillStyle = `rgba(100, 116, 139, ${(n.alpha * 0.45).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(n.px, n.py, radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // 5. Interactive Mouse Magnetic Connections
+        if (mouse.active) {
+            for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                if (n.alpha <= 0.03) continue;
+                const dx = mouse.x - n.px;
+                const dy = mouse.y - n.py;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 160) {
+                    const lineAlpha = (1 - dist / 160) * 0.42 * n.alpha;
+                    ctx.strokeStyle = `rgba(225, 29, 72, ${lineAlpha.toFixed(3)})`;
+                    ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.moveTo(n.px, n.py);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // 6. Glowing Data Packets
+        if (now - lastPacketTime > 170) {
+            spawnPacket();
+            lastPacketTime = now;
+        }
+        for (let i = packets.length - 1; i >= 0; i--) {
+            const p = packets[i];
+            p.t += p.speed;
+            if (p.t >= 1) {
+                packets.splice(i, 1);
+                continue;
+            }
+            const a = nodes[p.from];
+            const b = nodes[p.to];
+            const x = a.px + (b.px - a.px) * p.t;
+            const y = a.py + (b.py - a.py) * p.t;
+            const alpha = Math.min(a.alpha, b.alpha);
+            if (alpha <= 0.02) continue;
+
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, alpha * 1.35);
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // 7. Click Radar Ripple Waves
+        for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 3.8;
+            rp.alpha *= 0.96;
+            if (rp.r >= rp.maxR || rp.alpha <= 0.015) {
+                ripples.splice(i, 1);
+                continue;
+            }
+            ctx.strokeStyle = `rgba(225, 29, 72, ${rp.alpha.toFixed(3)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+})();
 </script>
 </body>
 </html>
