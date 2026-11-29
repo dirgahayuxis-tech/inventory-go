@@ -47,7 +47,10 @@ $eligibleDevices = $pdo->query("
             <tbody>
                 <?php if (empty($disposals)): ?>
                     <tr>
-                        <td colspan="7" class="text-center py-4 text-muted">Belum ada pengajuan penghapusan aset.</td>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-trash3 fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada pengajuan penghapusan aset.
+                        </td>
                     </tr>
                 <?php else:
                     foreach ($disposals as $dp): ?>
@@ -60,7 +63,7 @@ $eligibleDevices = $pdo->query("
                         };
                         ?>
                         <tr>
-                            <td class="small text-nowrap"><?= date('d/m/Y', strtotime($dp['tanggal_pengajuan'])) ?></td>
+                            <td class="small text-nowrap"><?= tgl_indo($dp['tanggal_pengajuan']) ?></td>
                             <td class="text-nowrap"><code><?= htmlspecialchars($dp['serial_number']) ?></code></td>
                             <td class="fw-medium"><?= htmlspecialchars($dp['nama_perangkat']) ?></td>
                             <td class="small"><?= htmlspecialchars($dp['alasan']) ?></td>

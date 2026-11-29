@@ -58,10 +58,15 @@ $logs = $stmtLog->fetchAll();
             </thead>
             <tbody>
                 <?php if (empty($logs)): ?>
-                    <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada catatan riwayat aktivitas.</td></tr>
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-clock-history fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada catatan riwayat aktivitas.
+                        </td>
+                    </tr>
                 <?php else: foreach ($logs as $lg): ?>
                     <tr>
-                        <td class="small text-muted text-nowrap"><?= date('d/m/Y H:i', strtotime($lg['waktu'])) ?></td>
+                        <td class="small text-muted text-nowrap"><?= tgl_indo($lg['waktu']) ?> <?= date('H:i', strtotime($lg['waktu'])) ?></td>
                         <td class="text-nowrap"><code><?= htmlspecialchars($lg['serial_number']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($lg['nama_perangkat']) ?></td>
                         <td class="text-nowrap"><span class="badge rounded-pill bg-light text-dark border px-3 py-1"><?= htmlspecialchars($lg['aksi']) ?></span></td>

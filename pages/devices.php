@@ -35,12 +35,15 @@ $devices = $stmt->fetchAll();
         <h4 class="fw-bold mb-1">Data Perangkat Inventaris</h4>
         <p class="text-muted small mb-0">Kelola stok perangkat berdasarkan Serial Number unik</p>
     </div>
-    <div class="d-flex flex-wrap gap-2">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <a href="export.php?type=devices" class="btn btn-outline-success btn-sm rounded-3">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export Excel
+        </a>
         <?php if ($_SESSION['role'] === 'admin'): ?>
-        <button class="btn btn-dark rounded-3" data-bs-toggle="modal" data-bs-target="#modalBulkDevice">
+        <button class="btn btn-dark btn-sm rounded-3" data-bs-toggle="modal" data-bs-target="#modalBulkDevice">
             <i class="bi bi-upc-scan me-1"></i> Tambah Massal
         </button>
-        <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#modalAddDevice">
+        <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalAddDevice">
             <i class="bi bi-plus-lg me-1"></i> Tambah Perangkat
         </button>
         <?php endif; ?>
@@ -98,7 +101,12 @@ $devices = $stmt->fetchAll();
             </thead>
             <tbody>
                 <?php if (empty($devices)): ?>
-                    <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada data perangkat ditemukan.</td></tr>
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-cpu fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada data perangkat ditemukan.
+                        </td>
+                    </tr>
                 <?php else: foreach ($devices as $d): ?>
                     <?php
                     $badgeStatus = match($d['status']) {

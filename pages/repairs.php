@@ -44,7 +44,12 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
             </thead>
             <tbody>
                 <?php if (empty($repairs)): ?>
-                    <tr><td colspan="7" class="text-center py-4 text-muted">Belum ada riwayat perbaikan perangkat.</td></tr>
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-tools fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada riwayat perbaikan perangkat.
+                        </td>
+                    </tr>
                 <?php else: foreach ($repairs as $r): ?>
                     <?php
                     $rBadge = match($r['status_perbaikan']) {
@@ -55,17 +60,17 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
                     };
                     ?>
                     <tr>
-                        <td class="small text-nowrap"><?= date('d/m/Y', strtotime($r['tanggal_masuk'])) ?></td>
-                        <td class="text-nowrap"><code><?= htmlspecialchars($r['serial_number']) ?></code></td>
-                        <td class="fw-medium"><?= htmlspecialchars($r['nama_perangkat']) ?></td>
-                        <td class="small"><?= htmlspecialchars($r['deskripsi_kerusakan']) ?></td>
-                        <td class="small text-nowrap"><?= htmlspecialchars($r['teknisi_pic'] ?: '-') ?></td>
+                        <td class="small text-nowrap"><?= tgl_indo($r['tanggal_masuk']) ?></td>
+                        <td class="text-nowrap"><code><?= e($r['serial_number']) ?></code></td>
+                        <td class="fw-medium"><?= e($r['nama_perangkat']) ?></td>
+                        <td class="small"><?= e($r['deskripsi_kerusakan']) ?></td>
+                        <td class="small text-nowrap"><?= e($r['teknisi_pic'] ?: '-') ?></td>
                         <td class="text-nowrap"><span class="badge rounded-pill <?= $rBadge ?> px-3 py-1"><?= strtoupper(str_replace('_', ' ', $r['status_perbaikan'])) ?></span></td>
                         <td class="text-end text-nowrap">
                             <?php if ($r['status_perbaikan'] === 'proses' && $_SESSION['role'] === 'admin'): ?>
                                 <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalFinishRep<?= $r['id'] ?>">Update Hasil</button>
                             <?php else: ?>
-                                <span class="text-muted small">Selesai <?= $r['tanggal_selesai'] ? date('d/m/Y', strtotime($r['tanggal_selesai'])) : '' ?></span>
+                                <span class="text-muted small">Selesai <?= $r['tanggal_selesai'] ? tgl_indo($r['tanggal_selesai']) : '' ?></span>
                             <?php endif; ?>
                         </td>
                     </tr>

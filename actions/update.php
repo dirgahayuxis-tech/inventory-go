@@ -177,6 +177,33 @@ try {
                 $msg = "Password pengguna berhasil diperbarui.";
             }
         }
+
+    // 8. Ganti Password Mandiri (Untuk Semua Role: Admin & Manajer)
+    } elseif ($act === 'change_own_password') {
+        $pwLama = $_POST['password_lama'] ?? '';
+        $pwBaru = $_POST['password_baru'] ?? '';
+        $pwKonfirmasi = $_POST['konfirmasi_password'] ?? '';
+        $userId = $_SESSION['user_id'] ?? 0;
+
+        if (empty($pwLama) || empty($pwBaru) || empty($pwKonfirmasi)) {
+            $err = "Semua kolom password wajib diisi.";
+        } elseif (strlen($pwBaru) < 6) {
+            $err = "Password baru minimal harus 6 karakter.";
+        } elseif ($pwBaru !== $pwKonfirmasi) {
+            $err = "Konfirmasi password baru tidak cocok.";
+        } else {
+            $stmtUser = $pdo->prepare("SELECT password FROM users WHERE id = ? LIMIT 1");
+            $stmtUser->execute([$userId]);
+            $currentHash = $stmtUser->fetchColumn();
+
+            if (!$currentHash || !password_verify($pwLama, $currentHash)) {
+                $err = "Password lama yang Anda masukkan salah.";
+            } else {
+                $newHash = password_hash($pwBaru, PASSWORD_DEFAULT);
+                $pdo->prepare("UPDATE users SET password = ? WHERE id = ?")->execute([$newHash, $userId]);
+                $msg = "Password akun Anda berhasil diperbarui.";
+            }
+        }
     }
 } catch (Throwable $e) {
     if (isset($pdo) && $pdo->inTransaction()) {

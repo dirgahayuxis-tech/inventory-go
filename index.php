@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'verify_return' => 'update.php',
         'finish_repair' => 'update.php',
         'reset_user_pw' => 'update.php',
+        'change_own_password' => 'update.php',
         'delete_device' => 'delete.php',
         'delete_client' => 'delete.php',
         'request_disposal' => 'delete.php',
@@ -89,4 +90,59 @@ require __DIR__ . '/includes/navbar.php';
 <?php
 $pageFile = __DIR__ . '/pages/' . $page . '.php';
 require $pageFile;
+?>
+
+<!-- Modal Ganti Password Mandiri (Untuk Admin & Manajer) -->
+<div class="modal fade" id="modalChangeOwnPassword" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
+            <input type="hidden" name="action" value="change_own_password">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold"><i class="bi bi-key-fill text-danger me-2"></i>Ganti Password Saya</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Password Lama</label>
+                    <input type="password" name="password_lama" class="form-control" placeholder="Masukkan password saat ini" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Password Baru (Minimal 6 karakter)</label>
+                    <input type="password" name="password_baru" class="form-control" minlength="6" placeholder="Masukkan password baru" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Konfirmasi Password Baru</label>
+                    <input type="password" name="konfirmasi_password" class="form-control" minlength="6" placeholder="Ulangi password baru" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-accent btn-sm">Simpan Password</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+// Anti Double-Submit Global: otomatis nonaktifkan tombol submit saat form POST dikirim
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('form').forEach(function (form) {
+        form.addEventListener('submit', function () {
+            if ((form.getAttribute('method') || 'GET').toUpperCase() !== 'POST') return;
+            const submitBtns = form.querySelectorAll('button[type="submit"], input[type="submit"]');
+            submitBtns.forEach(function (btn) {
+                if (btn.disabled) return;
+                btn.disabled = true;
+                if (btn.tagName === 'BUTTON') {
+                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span> Memproses...';
+                } else {
+                    btn.value = 'Memproses...';
+                }
+            });
+        });
+    });
+});
+</script>
+
+<?php
 require __DIR__ . '/includes/footer.php';

@@ -66,9 +66,14 @@ $roleLabel = strtoupper($userRole);
         </nav>
     </div>
 
-    <div class="sidebar-footer">
-        <div class="user-name"><?= htmlspecialchars($userName) ?></div>
-        <span class="user-role <?= $roleClass ?>"><?= $roleLabel ?></span>
+    <div class="sidebar-footer d-flex align-items-center justify-content-between gap-2">
+        <div>
+            <div class="user-name"><?= e($userName) ?></div>
+            <span class="user-role <?= $roleClass ?>"><?= e($roleLabel) ?></span>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-light border-secondary-subtle text-light" data-bs-toggle="modal" data-bs-target="#modalChangeOwnPassword" title="Ganti Password Saya">
+            <i class="bi bi-key"></i>
+        </button>
     </div>
 </aside>
 
@@ -79,12 +84,16 @@ $roleLabel = strtoupper($userRole);
             <button class="btn-menu-mobile d-lg-none" type="button" onclick="toggleSidebar()">
                 <i class="bi bi-list"></i>
             </button>
-            <span class="topbar-title"><?= htmlspecialchars($currentTitle) ?></span>
+            <span class="topbar-title"><?= e($currentTitle) ?></span>
             <span class="topbar-date d-none d-sm-inline">
-                <i class="bi bi-calendar3 me-1"></i><?= date('d M Y') ?>
+                <i class="bi bi-calendar3 me-1"></i><?= tgl_indo(date('Y-m-d')) ?>
             </span>
         </div>
         <div class="d-flex align-items-center gap-2">
+            <button type="button" class="btn-logout-top" data-bs-toggle="modal" data-bs-target="#modalChangeOwnPassword" title="Ganti Password">
+                <i class="bi bi-key"></i>
+                <span class="d-none d-md-inline">Password</span>
+            </button>
             <a href="logout.php" class="btn-logout-top">
                 <i class="bi bi-box-arrow-right"></i>
                 <span class="d-none d-sm-inline">Keluar</span>

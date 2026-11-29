@@ -32,16 +32,6 @@ $stmtDevices = $pdo->prepare("
 ");
 $stmtDevices->execute([$contractId]);
 $devices = $stmtDevices->fetchAll();
-
-function tglIndo($tanggal) {
-    if (!$tanggal || $tanggal === '0000-00-00') return '-';
-    $bulan = [
-        1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-    ];
-    $pecah = explode('-', date('Y-m-d', strtotime($tanggal)));
-    return (int)$pecah[2] . ' ' . $bulan[(int)$pecah[1]] . ' ' . $pecah[0];
-}
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -276,18 +266,18 @@ function tglIndo($tanggal) {
         </div>
         <div class="text-end" style="font-size: 11px; color: #64748b;">
             <span class="badge bg-dark-subtle text-dark border px-2 py-1">DOKUMEN RESMI</span><br>
-            Tanggal: <?= tglIndo($contract['tanggal_mulai']) ?>
+            Tanggal: <?= tgl_indo($contract['tanggal_mulai']) ?>
         </div>
     </div>
 
     <!-- Judul Dokumen -->
     <div class="doc-title">
         <h5>SURAT PERJANJIAN KONTRAK & BERITA ACARA SERAH TERIMA PERANGKAT</h5>
-        <div class="doc-number">Nomor Kontrak: <?= htmlspecialchars($contract['nomor_kontrak']) ?></div>
+        <div class="doc-number">Nomor Kontrak: <?= e($contract['nomor_kontrak']) ?></div>
     </div>
 
     <p style="font-size: 12.5px; margin-bottom: 12px; text-align: justify;">
-        Pada hari ini, tanggal <strong><?= tglIndo($contract['tanggal_mulai']) ?></strong>, bertempat di lokasi operasional, telah dibuat dan disepakati Berita Acara Serah Terima Aset & Perjanjian Kontrak Perangkat Jaringan oleh dan antara para pihak di bawah ini:
+        Pada hari ini, tanggal <strong><?= tgl_indo($contract['tanggal_mulai']) ?></strong>, bertempat di lokasi operasional, telah dibuat dan disepakati Berita Acara Serah Terima Aset & Perjanjian Kontrak Perangkat Jaringan oleh dan antara para pihak di bawah ini:
     </p>
 
     <!-- Identitas Para Pihak -->
@@ -382,7 +372,7 @@ function tglIndo($tanggal) {
     <!-- Periode & Syarat Ketentuan -->
     <div class="mb-3" style="font-size: 12.5px;">
         <strong>Masa Berlaku Kontrak:</strong><br>
-        Perjanjian ini berlaku terhitung mulai tanggal <strong><?= tglIndo($contract['tanggal_mulai']) ?></strong> sampai dengan tanggal <strong><?= tglIndo($contract['tanggal_akhir']) ?></strong>.
+        Perjanjian ini berlaku terhitung mulai tanggal <strong><?= tgl_indo($contract['tanggal_mulai']) ?></strong> sampai dengan tanggal <strong><?= tgl_indo($contract['tanggal_akhir']) ?></strong>.
     </div>
 
     <div style="font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Syarat & Ketentuan Perjanjian:</div>

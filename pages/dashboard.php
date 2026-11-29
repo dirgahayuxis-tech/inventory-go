@@ -99,12 +99,17 @@ $recentLogs = $pdo->query("
                     <thead><tr><th>No. Kontrak</th><th>Klien</th><th>Berakhir</th><th>Status Waktu</th></tr></thead>
                     <tbody>
                         <?php if (empty($expiringContracts)): ?>
-                            <tr><td colspan="4" class="text-center text-muted py-4">Tidak ada kontrak mendekati berakhir dalam 30 hari.</td></tr>
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    <i class="bi bi-calendar-check fs-2 d-block mb-2 opacity-50"></i>
+                                    Tidak ada kontrak mendekati berakhir dalam 30 hari.
+                                </td>
+                            </tr>
                         <?php else: foreach ($expiringContracts as $ktr): ?>
                             <tr>
-                                <td class="fw-semibold text-dark text-nowrap"><code><?= htmlspecialchars($ktr['nomor_kontrak']) ?></code></td>
-                                <td><?= htmlspecialchars($ktr['nama_perusahaan']) ?><br><small class="text-muted">PIC: <?= htmlspecialchars($ktr['nama_pic']) ?></small></td>
-                                <td class="text-nowrap"><?= date('d M Y', strtotime($ktr['tanggal_akhir'])) ?></td>
+                                <td class="fw-semibold text-dark text-nowrap"><code><?= e($ktr['nomor_kontrak']) ?></code></td>
+                                <td><?= e($ktr['nama_perusahaan']) ?><br><small class="text-muted">PIC: <?= e($ktr['nama_pic']) ?></small></td>
+                                <td class="text-nowrap"><?= tgl_indo($ktr['tanggal_akhir']) ?></td>
                                 <td class="text-nowrap">
                                     <?php if ($ktr['sisa_hari'] < 0): ?>
                                         <span class="badge rounded-pill bg-danger-subtle text-danger px-2 py-1">Lewat <?= abs($ktr['sisa_hari']) ?> hari</span>
@@ -128,12 +133,15 @@ $recentLogs = $pdo->query("
             </div>
             <div class="list-group list-group-flush">
                 <?php if (empty($recentLogs)): ?>
-                    <div class="p-4 text-center text-muted small">Belum ada aktivitas tercatat.</div>
+                    <div class="p-4 text-center text-muted small">
+                        <i class="bi bi-clock-history fs-2 d-block mb-2 opacity-50"></i>
+                        Belum ada aktivitas tercatat.
+                    </div>
                 <?php else: foreach ($recentLogs as $log): ?>
                     <div class="list-group-item px-3 py-3 border-light">
                         <div class="d-flex justify-content-between align-items-center">
-                            <span class="badge rounded-pill bg-light text-dark border px-2 py-1"><?= htmlspecialchars($log['aksi']) ?></span>
-                            <small class="text-muted text-nowrap"><?= date('d/m H:i', strtotime($log['waktu'])) ?></small>
+                            <span class="badge rounded-pill bg-light text-dark border px-2 py-1"><?= e($log['aksi']) ?></span>
+                            <small class="text-muted text-nowrap"><?= tgl_indo($log['waktu']) ?> <?= date('H:i', strtotime($log['waktu'])) ?></small>
                         </div>
                         <div class="fw-semibold small mt-1 text-dark"><?= htmlspecialchars($log['nama_perangkat']) ?> (<code><?= htmlspecialchars($log['serial_number']) ?></code>)</div>
                         <div class="text-muted" style="font-size: 0.8rem;"><?= htmlspecialchars($log['keterangan'] ?? '') ?></div>

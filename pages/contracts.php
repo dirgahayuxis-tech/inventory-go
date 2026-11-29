@@ -35,11 +35,16 @@ function formatWaNumber($phone)
         <h4 class="fw-bold mb-1">Kontrak & Perangkat Keluar</h4>
         <p class="text-muted small mb-0">Kelola penyaluran perangkat ke klien dengan skema Pinjam atau Jual</p>
     </div>
-    <?php if ($_SESSION['role'] === 'admin'): ?>
-        <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#modalAddContract">
-            <i class="bi bi-file-earmark-plus me-1"></i> Buat Kontrak Baru
-        </button>
-    <?php endif; ?>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+        <a href="export.php?type=contracts" class="btn btn-outline-success btn-sm rounded-3">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export Excel
+        </a>
+        <?php if ($_SESSION['role'] === 'admin'): ?>
+            <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalAddContract">
+                <i class="bi bi-file-earmark-plus me-1"></i> Buat Kontrak Baru
+            </button>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="card-modern overflow-hidden">
@@ -58,7 +63,10 @@ function formatWaNumber($phone)
             <tbody>
                 <?php if (empty($contracts)): ?>
                     <tr>
-                        <td colspan="6" class="text-center py-4 text-muted">Belum ada data kontrak tercatat.</td>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-file-earmark-text fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada data kontrak tercatat.
+                        </td>
                     </tr>
                 <?php else:
                     foreach ($contracts as $c): ?>
@@ -73,8 +81,8 @@ function formatWaNumber($phone)
                         <tr>
                             <td class="text-nowrap"><code><?= htmlspecialchars($c['nomor_kontrak']) ?></code></td>
                             <td class="fw-medium"><?= htmlspecialchars($c['nama_perusahaan']) ?></td>
-                            <td class="small text-nowrap"><?= date('d/m/Y', strtotime($c['tanggal_mulai'])) ?> —
-                                <?= date('d/m/Y', strtotime($c['tanggal_akhir'])) ?></td>
+                            <td class="small text-nowrap"><?= tgl_indo($c['tanggal_mulai']) ?> —
+                                <?= tgl_indo($c['tanggal_akhir']) ?></td>
                             <td class="text-nowrap"><span
                                     class="badge rounded-pill bg-light text-dark border px-2 py-1"><?= $c['total_unit'] ?>
                                     Unit</span></td>

@@ -36,7 +36,10 @@ $clients = $pdo->query("SELECT * FROM clients ORDER BY id DESC")->fetchAll();
             <tbody>
                 <?php if (empty($clients)): ?>
                     <tr>
-                        <td colspan="5" class="text-center py-4 text-muted">Belum ada data klien terdaftar.</td>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-buildings fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada data klien terdaftar.
+                        </td>
                     </tr>
                 <?php else:
                     foreach ($clients as $c): ?>

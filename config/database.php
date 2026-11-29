@@ -1,9 +1,9 @@
 <?php
+date_default_timezone_set('Asia/Makassar');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-date_default_timezone_set('Asia/Jakarta');
 
 $host = 'localhost';
 $dbname = 'inventory_go';
@@ -24,4 +24,38 @@ function cekLogin()
         header("Location: login.php");
         exit;
     }
+}
+
+function e($str)
+{
+    return htmlspecialchars((string) ($str ?? ''), ENT_QUOTES, 'UTF-8');
+}
+
+function tgl_indo($date)
+{
+    if (empty($date) || $date === '0000-00-00' || $date === '0000-00-00 00:00:00') {
+        return '-';
+    }
+    $ts = strtotime((string) $date);
+    if ($ts === false) {
+        return '-';
+    }
+    $bulan = [
+        1 => 'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'Mei',
+        'Jun',
+        'Jul',
+        'Agu',
+        'Sep',
+        'Okt',
+        'Nov',
+        'Des'
+    ];
+    $hari = (int) date('j', $ts);
+    $bln = (int) date('n', $ts);
+    $tahun = date('Y', $ts);
+    return $hari . ' ' . ($bulan[$bln] ?? '') . ' ' . $tahun;
 }

@@ -41,14 +41,19 @@ $activeLoans = $pdo->query("
             </thead>
             <tbody>
                 <?php if (empty($activeLoans)): ?>
-                    <tr><td colspan="6" class="text-center py-4 text-muted">Tidak ada perangkat pinjaman aktif di klien saat ini.</td></tr>
+                    <tr>
+                        <td colspan="6" class="text-center py-5 text-muted">
+                            <i class="bi bi-arrow-return-left fs-1 d-block mb-2 opacity-50"></i>
+                            Tidak ada perangkat pinjaman aktif di klien saat ini.
+                        </td>
+                    </tr>
                 <?php else: foreach ($activeLoans as $al): ?>
                     <tr>
-                        <td class="text-nowrap"><code><?= htmlspecialchars($al['nomor_kontrak']) ?></code></td>
-                        <td class="fw-medium"><?= htmlspecialchars($al['nama_perusahaan']) ?></td>
-                        <td class="text-nowrap"><code><?= htmlspecialchars($al['serial_number']) ?></code></td>
-                        <td><?= htmlspecialchars($al['nama_perangkat']) ?></td>
-                        <td class="small text-nowrap"><?= date('d/m/Y', strtotime($al['tanggal_akhir'])) ?></td>
+                        <td class="text-nowrap"><code><?= e($al['nomor_kontrak']) ?></code></td>
+                        <td class="fw-medium"><?= e($al['nama_perusahaan']) ?></td>
+                        <td class="text-nowrap"><code><?= e($al['serial_number']) ?></code></td>
+                        <td><?= e($al['nama_perangkat']) ?></td>
+                        <td class="small text-nowrap"><?= tgl_indo($al['tanggal_akhir']) ?></td>
                         <td class="text-end text-nowrap">
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                             <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalReturn<?= $al['cd_id'] ?>">

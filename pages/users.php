@@ -30,20 +30,27 @@ $users = $pdo->query("SELECT id, nama_lengkap, username, role, created_at FROM u
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($users as $u): ?>
+                <?php if (empty($users)): ?>
                     <tr>
-                        <td class="fw-medium"><?= htmlspecialchars($u['nama_lengkap']) ?></td>
-                        <td class="text-nowrap"><code><?= htmlspecialchars($u['username']) ?></code></td>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="bi bi-people fs-1 d-block mb-2 opacity-50"></i>
+                            Belum ada data pengguna terdaftar.
+                        </td>
+                    </tr>
+                <?php else: foreach ($users as $u): ?>
+                    <tr>
+                        <td class="fw-medium"><?= e($u['nama_lengkap']) ?></td>
+                        <td class="text-nowrap"><code><?= e($u['username']) ?></code></td>
                         <td class="text-nowrap">
                             <span class="badge rounded-pill <?= $u['role'] === 'manajer' ? 'bg-danger-subtle text-danger' : 'bg-primary-subtle text-primary' ?> px-3 py-1">
                                 <?= strtoupper($u['role']) ?>
                             </span>
                         </td>
-                        <td class="small text-muted text-nowrap"><?= date('d/m/Y', strtotime($u['created_at'])) ?></td>
+                        <td class="small text-muted text-nowrap"><?= tgl_indo($u['created_at']) ?></td>
                         <td class="text-end text-nowrap">
                             <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalResetPw<?= $u['id'] ?>">Reset Password</button>
                             <?php if ($u['id'] != $_SESSION['user_id']): ?>
-                                <form method="POST" class="d-inline" onsubmit="return confirm('Hapus akun pengguna <?= htmlspecialchars($u['username']) ?>?')">
+                                <form method="POST" class="d-inline" onsubmit="return confirm('Hapus akun pengguna <?= e($u['username']) ?>?')">
                                     <input type="hidden" name="action" value="delete_user">
                                     <input type="hidden" name="user_id" value="<?= $u['id'] ?>">
                                     <button type="submit" class="btn btn-outline-danger btn-sm" title="Hapus"><i class="bi bi-trash"></i></button>
@@ -51,7 +58,7 @@ $users = $pdo->query("SELECT id, nama_lengkap, username, role, created_at FROM u
                             <?php endif; ?>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                <?php endforeach; endif; ?>
             </tbody>
         </table>
     </div>
