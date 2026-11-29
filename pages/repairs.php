@@ -10,13 +10,13 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
 ?>
 
 <?php if ($_SESSION['role'] === 'manajer'): ?>
-<div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 small" role="alert">
+<div class="alert alert-readonly d-flex align-items-center mb-3" role="alert">
     <i class="bi bi-eye-fill me-2"></i>
     <span><strong>Mode Pengawasan (Read-Only)</strong> — Input operasional dikelola oleh Admin Gudang.</span>
 </div>
 <?php endif; ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
         <h4 class="fw-bold mb-1">Perbaikan & Pemeliharaan</h4>
         <p class="text-muted small mb-0">Pantau proses servis perangkat rusak sebelum kembali ke gudang atau dihapus</p>
@@ -55,13 +55,13 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
                     };
                     ?>
                     <tr>
-                        <td class="small"><?= date('d/m/Y', strtotime($r['tanggal_masuk'])) ?></td>
-                        <td><code><?= htmlspecialchars($r['serial_number']) ?></code></td>
+                        <td class="small text-nowrap"><?= date('d/m/Y', strtotime($r['tanggal_masuk'])) ?></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($r['serial_number']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($r['nama_perangkat']) ?></td>
                         <td class="small"><?= htmlspecialchars($r['deskripsi_kerusakan']) ?></td>
-                        <td class="small"><?= htmlspecialchars($r['teknisi_pic'] ?: '-') ?></td>
-                        <td><span class="badge <?= $rBadge ?>"><?= strtoupper(str_replace('_', ' ', $r['status_perbaikan'])) ?></span></td>
-                        <td class="text-end">
+                        <td class="small text-nowrap"><?= htmlspecialchars($r['teknisi_pic'] ?: '-') ?></td>
+                        <td class="text-nowrap"><span class="badge rounded-pill <?= $rBadge ?> px-3 py-1"><?= strtoupper(str_replace('_', ' ', $r['status_perbaikan'])) ?></span></td>
+                        <td class="text-end text-nowrap">
                             <?php if ($r['status_perbaikan'] === 'proses' && $_SESSION['role'] === 'admin'): ?>
                                 <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modalFinishRep<?= $r['id'] ?>">Update Hasil</button>
                             <?php else: ?>
@@ -79,8 +79,8 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
 <?php if (!empty($repairs)): foreach ($repairs as $r): ?>
     <?php if ($r['status_perbaikan'] === 'proses'): ?>
         <div class="modal fade" id="modalFinishRep<?= $r['id'] ?>" tabindex="-1">
-            <div class="modal-dialog">
-                <form method="POST" class="modal-content">
+            <div class="modal-dialog modal-dialog-centered">
+                <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
                     <input type="hidden" name="action" value="finish_repair">
                     <input type="hidden" name="repair_id" value="<?= $r['id'] ?>">
                     <input type="hidden" name="device_id" value="<?= $r['device_id'] ?>">
@@ -113,8 +113,8 @@ $gudangDevices = $pdo->query("SELECT id, serial_number, nama_perangkat FROM devi
 
 <!-- Modal Tambah Tiket Perbaikan -->
 <div class="modal fade" id="modalAddRepair" tabindex="-1">
-    <div class="modal-dialog">
-        <form method="POST" class="modal-content">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
             <input type="hidden" name="action" value="add_repair">
             <div class="modal-header">
                 <h6 class="modal-title fw-bold">Catat Perangkat Masuk Perbaikan</h6>

@@ -23,9 +23,11 @@ $stmtLog->execute($paramsLog);
 $logs = $stmtLog->fetchAll();
 ?>
 
-<div class="mb-4">
-    <h4 class="fw-bold mb-1">Riwayat Aktivitas Perangkat (Audit Trail)</h4>
-    <p class="text-muted small mb-0">Catatan otomatis seluruh perpindahan, perbaikan, dan perubahan status aset</p>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Riwayat Aktivitas Perangkat (Audit Trail)</h4>
+        <p class="text-muted small mb-0">Catatan otomatis seluruh perpindahan, perbaikan, dan perubahan status aset</p>
+    </div>
 </div>
 
 <div class="card-modern p-3 mb-4">
@@ -59,12 +61,12 @@ $logs = $stmtLog->fetchAll();
                     <tr><td colspan="6" class="text-center py-4 text-muted">Belum ada catatan riwayat aktivitas.</td></tr>
                 <?php else: foreach ($logs as $lg): ?>
                     <tr>
-                        <td class="small text-muted"><?= date('d/m/Y H:i', strtotime($lg['waktu'])) ?></td>
-                        <td><code><?= htmlspecialchars($lg['serial_number']) ?></code></td>
+                        <td class="small text-muted text-nowrap"><?= date('d/m/Y H:i', strtotime($lg['waktu'])) ?></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($lg['serial_number']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($lg['nama_perangkat']) ?></td>
-                        <td><span class="badge bg-light text-dark border"><?= htmlspecialchars($lg['aksi']) ?></span></td>
+                        <td class="text-nowrap"><span class="badge rounded-pill bg-light text-dark border px-3 py-1"><?= htmlspecialchars($lg['aksi']) ?></span></td>
                         <td class="small"><?= htmlspecialchars($lg['keterangan'] ?? '-') ?></td>
-                        <td class="small fw-medium"><?= htmlspecialchars($lg['nama_lengkap']) ?></td>
+                        <td class="small fw-medium text-nowrap"><?= htmlspecialchars($lg['nama_lengkap']) ?></td>
                     </tr>
                 <?php endforeach; endif; ?>
             </tbody>

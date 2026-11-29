@@ -23,13 +23,13 @@ function formatWaNumber($phone) {
 ?>
 
 <?php if ($_SESSION['role'] === 'manajer'): ?>
-<div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 small" role="alert">
+<div class="alert alert-readonly d-flex align-items-center mb-3" role="alert">
     <i class="bi bi-eye-fill me-2"></i>
     <span><strong>Mode Pengawasan (Read-Only)</strong> — Input operasional dikelola oleh Admin Gudang.</span>
 </div>
 <?php endif; ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
         <h4 class="fw-bold mb-1">Kontrak & Perangkat Keluar</h4>
         <p class="text-muted small mb-0">Kelola penyaluran perangkat ke klien dengan skema Pinjam atau Jual</p>
@@ -67,12 +67,12 @@ function formatWaNumber($phone) {
                     };
                     ?>
                     <tr>
-                        <td><code><?= htmlspecialchars($c['nomor_kontrak']) ?></code></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($c['nomor_kontrak']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($c['nama_perusahaan']) ?></td>
-                        <td class="small"><?= date('d/m/Y', strtotime($c['tanggal_mulai'])) ?> — <?= date('d/m/Y', strtotime($c['tanggal_akhir'])) ?></td>
-                        <td><span class="badge bg-light text-dark border"><?= $c['total_unit'] ?> Unit</span></td>
-                        <td><span class="badge <?= $stBadge ?>"><?= strtoupper($c['status_kontrak']) ?></span></td>
-                        <td class="text-end">
+                        <td class="small text-nowrap"><?= date('d/m/Y', strtotime($c['tanggal_mulai'])) ?> — <?= date('d/m/Y', strtotime($c['tanggal_akhir'])) ?></td>
+                        <td class="text-nowrap"><span class="badge rounded-pill bg-light text-dark border px-2 py-1"><?= $c['total_unit'] ?> Unit</span></td>
+                        <td class="text-nowrap"><span class="badge rounded-pill <?= $stBadge ?> px-3 py-1"><?= strtoupper($c['status_kontrak']) ?></span></td>
+                        <td class="text-end text-nowrap">
                             <div class="d-inline-flex gap-1 align-items-center">
                                 <button class="btn btn-outline-dark btn-sm" data-bs-toggle="modal" data-bs-target="#modalDetailKtr<?= $c['id'] ?>">Detail</button>
                                 <a href="print_contract.php?id=<?= $c['id'] ?>" target="_blank" class="btn btn-outline-danger btn-sm" title="Cetak / Simpan Dokumen PDF">
@@ -123,8 +123,8 @@ function formatWaNumber($phone) {
     ?>
     <!-- Modal Detail Kontrak -->
     <div class="modal fade" id="modalDetailKtr<?= $c['id'] ?>" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
                 <div class="modal-header">
                     <h6 class="modal-title fw-bold">Detail Kontrak <?= htmlspecialchars($c['nomor_kontrak']) ?> — <?= htmlspecialchars($c['nama_perusahaan']) ?></h6>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
@@ -160,8 +160,8 @@ function formatWaNumber($phone) {
 
     <!-- Modal Perpanjang Kontrak -->
     <div class="modal fade" id="modalExtendKtr<?= $c['id'] ?>" tabindex="-1">
-        <div class="modal-dialog">
-            <form method="POST" class="modal-content">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
                 <input type="hidden" name="action" value="extend_contract">
                 <input type="hidden" name="contract_id" value="<?= $c['id'] ?>">
                 <div class="modal-header">
@@ -183,8 +183,8 @@ function formatWaNumber($phone) {
 
 <!-- Modal Buat Kontrak Baru -->
 <div class="modal fade" id="modalAddContract" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <form method="POST" class="modal-content">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
             <input type="hidden" name="action" value="create_contract">
             <div class="modal-header">
                 <h6 class="modal-title fw-bold">Buat Kontrak & Penyerahan Perangkat</h6>

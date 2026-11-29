@@ -13,15 +13,17 @@ $activeLoans = $pdo->query("
 ?>
 
 <?php if ($_SESSION['role'] === 'manajer'): ?>
-<div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 small" role="alert">
+<div class="alert alert-readonly d-flex align-items-center mb-3" role="alert">
     <i class="bi bi-eye-fill me-2"></i>
     <span><strong>Mode Pengawasan (Read-Only)</strong> — Input operasional dikelola oleh Admin Gudang.</span>
 </div>
 <?php endif; ?>
 
-<div class="mb-4">
-    <h4 class="fw-bold mb-1">Penarikan & Pengembalian Perangkat</h4>
-    <p class="text-muted small mb-0">Verifikasi kondisi fisik perangkat pinjaman yang ditarik kembali dari klien</p>
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <h4 class="fw-bold mb-1">Penarikan & Pengembalian Perangkat</h4>
+        <p class="text-muted small mb-0">Verifikasi kondisi fisik perangkat pinjaman yang ditarik kembali dari klien</p>
+    </div>
 </div>
 
 <div class="card-modern overflow-hidden">
@@ -42,12 +44,12 @@ $activeLoans = $pdo->query("
                     <tr><td colspan="6" class="text-center py-4 text-muted">Tidak ada perangkat pinjaman aktif di klien saat ini.</td></tr>
                 <?php else: foreach ($activeLoans as $al): ?>
                     <tr>
-                        <td><code><?= htmlspecialchars($al['nomor_kontrak']) ?></code></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($al['nomor_kontrak']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($al['nama_perusahaan']) ?></td>
-                        <td><code><?= htmlspecialchars($al['serial_number']) ?></code></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($al['serial_number']) ?></code></td>
                         <td><?= htmlspecialchars($al['nama_perangkat']) ?></td>
-                        <td class="small"><?= date('d/m/Y', strtotime($al['tanggal_akhir'])) ?></td>
-                        <td class="text-end">
+                        <td class="small text-nowrap"><?= date('d/m/Y', strtotime($al['tanggal_akhir'])) ?></td>
+                        <td class="text-end text-nowrap">
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                             <button class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#modalReturn<?= $al['cd_id'] ?>">
                                 <i class="bi bi-check2-circle me-1"></i> Verifikasi Kembali
@@ -64,8 +66,8 @@ $activeLoans = $pdo->query("
 <!-- Modal Verifikasi Pengembalian (di luar table) -->
 <?php if (!empty($activeLoans)): foreach ($activeLoans as $al): ?>
     <div class="modal fade" id="modalReturn<?= $al['cd_id'] ?>" tabindex="-1">
-        <div class="modal-dialog">
-            <form method="POST" class="modal-content">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
                 <input type="hidden" name="action" value="verify_return">
                 <input type="hidden" name="cd_id" value="<?= $al['cd_id'] ?>">
                 <input type="hidden" name="device_id" value="<?= $al['device_id'] ?>">

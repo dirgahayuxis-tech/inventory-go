@@ -72,16 +72,16 @@ require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/navbar.php';
 ?>
 <?php if ($msg !== ''): ?>
-    <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm d-flex align-items-center gap-2 mb-4" role="alert">
+    <div class="alert alert-success alert-modern alert-dismissible fade show shadow-sm d-flex align-items-center gap-2 mb-4" role="alert">
         <i class="bi bi-check-circle-fill fs-5"></i>
-        <div class="flex-grow-1"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?></div>
+        <div class="flex-grow-1 fw-medium"><?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?></div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
 <?php if ($err !== ''): ?>
-    <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm d-flex align-items-center gap-2 mb-4" role="alert">
+    <div class="alert alert-danger alert-modern alert-dismissible fade show shadow-sm d-flex align-items-center gap-2 mb-4" role="alert">
         <i class="bi bi-exclamation-triangle-fill fs-5"></i>
-        <div class="flex-grow-1"><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></div>
+        <div class="flex-grow-1 fw-medium"><?= htmlspecialchars($err, ENT_QUOTES, 'UTF-8') ?></div>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>

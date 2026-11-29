@@ -24,20 +24,20 @@ $devices = $stmt->fetchAll();
 ?>
 
 <?php if ($_SESSION['role'] === 'manajer'): ?>
-<div class="alert alert-info d-flex align-items-center py-2 px-3 mb-3 small" role="alert">
+<div class="alert alert-readonly d-flex align-items-center mb-3" role="alert">
     <i class="bi bi-eye-fill me-2"></i>
     <span><strong>Mode Pengawasan (Read-Only)</strong> — Input operasional dikelola oleh Admin Gudang.</span>
 </div>
 <?php endif; ?>
 
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
     <div>
         <h4 class="fw-bold mb-1">Data Perangkat Inventaris</h4>
         <p class="text-muted small mb-0">Kelola stok perangkat berdasarkan Serial Number unik</p>
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-flex flex-wrap gap-2">
         <?php if ($_SESSION['role'] === 'admin'): ?>
-        <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#modalBulkDevice">
+        <button class="btn btn-dark rounded-3" data-bs-toggle="modal" data-bs-target="#modalBulkDevice">
             <i class="bi bi-upc-scan me-1"></i> Tambah Massal
         </button>
         <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#modalAddDevice">
@@ -118,12 +118,12 @@ $devices = $stmt->fetchAll();
                     ?>
                     <tr>
                         <td style="text-align: center;"><input type="checkbox" class="form-check-input device-checkbox" value="<?= $d['id'] ?>"></td>
-                        <td><code><?= htmlspecialchars($d['serial_number']) ?></code></td>
+                        <td class="text-nowrap"><code><?= htmlspecialchars($d['serial_number']) ?></code></td>
                         <td class="fw-medium"><?= htmlspecialchars($d['nama_perangkat']) ?></td>
-                        <td><?= htmlspecialchars($d['kategori']) ?></td>
-                        <td><span class="fw-semibold small <?= $badgeKondisi ?>"><?= strtoupper(str_replace('_', ' ', $d['kondisi'])) ?></span></td>
-                        <td><span class="badge <?= $badgeStatus ?> px-2 py-1"><?= strtoupper(str_replace('_', ' ', $d['status'])) ?></span></td>
-                        <td class="text-end">
+                        <td class="text-nowrap"><?= htmlspecialchars($d['kategori']) ?></td>
+                        <td class="text-nowrap"><span class="fw-semibold small <?= $badgeKondisi ?>"><?= strtoupper(str_replace('_', ' ', $d['kondisi'])) ?></span></td>
+                        <td class="text-nowrap"><span class="badge rounded-pill <?= $badgeStatus ?> px-3 py-1"><?= strtoupper(str_replace('_', ' ', $d['status'])) ?></span></td>
+                        <td class="text-end text-nowrap">
                             <?php if ($_SESSION['role'] === 'admin'): ?>
                             <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditDev<?= $d['id'] ?>">
                                 <i class="bi bi-pencil-square"></i> Edit
@@ -147,8 +147,8 @@ $devices = $stmt->fetchAll();
 <!-- Modal Edit Perangkat (diletakkan di luar table untuk struktur DOM yang valid) -->
 <?php if (!empty($devices)): foreach ($devices as $d): ?>
     <div class="modal fade" id="modalEditDev<?= $d['id'] ?>" tabindex="-1">
-        <div class="modal-dialog">
-            <form method="POST" class="modal-content">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
                 <input type="hidden" name="action" value="edit_device">
                 <input type="hidden" name="id" value="<?= $d['id'] ?>">
                 <div class="modal-header">
@@ -192,8 +192,8 @@ $devices = $stmt->fetchAll();
 
 <!-- Modal Tambah Perangkat -->
 <div class="modal fade" id="modalAddDevice" tabindex="-1">
-    <div class="modal-dialog">
-        <form method="POST" class="modal-content">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
             <input type="hidden" name="action" value="add_device">
             <div class="modal-header">
                 <h6 class="modal-title fw-bold">Tambah Perangkat Baru</h6>
@@ -239,8 +239,8 @@ $devices = $stmt->fetchAll();
 
 <!-- Modal Tambah Massal Perangkat (Bulk Input) -->
 <div class="modal fade" id="modalBulkDevice" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <form method="POST" class="modal-content">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <form method="POST" class="modal-content border-0 rounded-4 shadow-lg">
             <input type="hidden" name="action" value="bulk_add_device">
             <div class="modal-header">
                 <h6 class="modal-title fw-bold"><i class="bi bi-upc-scan me-2 text-danger"></i>Tambah Massal (Bulk Input Serial Number)</h6>

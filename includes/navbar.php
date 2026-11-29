@@ -1,6 +1,7 @@
 <?php
 $currentPage = $_GET['page'] ?? 'dashboard';
-function isActive($page, $currentPage) {
+function isActive($page, $currentPage)
+{
     return $currentPage === $page ? 'active' : '';
 }
 $userRole = $_SESSION['role'] ?? 'admin';
@@ -58,9 +59,9 @@ $roleLabel = strtoupper($userRole);
                 <i class="bi bi-clock-history"></i> Riwayat Aktivitas
             </a>
             <?php if ($userRole === 'manajer'): ?>
-            <a class="nav-link <?= isActive('users', $currentPage) ?>" href="?page=users">
-                <i class="bi bi-people-fill"></i> Manajemen User
-            </a>
+                <a class="nav-link <?= isActive('users', $currentPage) ?>" href="?page=users">
+                    <i class="bi bi-people-fill"></i> Manajemen User
+                </a>
             <?php endif; ?>
         </nav>
     </div>
@@ -80,7 +81,7 @@ $roleLabel = strtoupper($userRole);
             </button>
             <span class="topbar-title"><?= htmlspecialchars($currentTitle) ?></span>
             <span class="topbar-date d-none d-sm-inline">
-                <i class="bi bi-calendar3 me-1"></i><?= strftime('%d %B %Y') ?: date('d F Y') ?>
+                <i class="bi bi-calendar3 me-1"></i><?= date('d M Y') ?>
             </span>
         </div>
         <div class="d-flex align-items-center gap-2">
@@ -93,13 +94,13 @@ $roleLabel = strtoupper($userRole);
 
     <main class="content-area">
 
-<script>
-function toggleSidebar(){
-    document.getElementById('sidebarMenu').classList.toggle('show');
-    document.getElementById('sidebarBackdrop').classList.toggle('show');
-}
-function closeSidebar(){
-    document.getElementById('sidebarMenu').classList.remove('show');
-    document.getElementById('sidebarBackdrop').classList.remove('show');
-}
-</script>
+        <script>
+            function toggleSidebar() {
+                document.getElementById('sidebarMenu').classList.toggle('show');
+                document.getElementById('sidebarBackdrop').classList.toggle('show');
+            }
+            function closeSidebar() {
+                document.getElementById('sidebarMenu').classList.remove('show');
+                document.getElementById('sidebarBackdrop').classList.remove('show');
+            }
+        </script>
